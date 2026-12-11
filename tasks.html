@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Завдання - StudyFlow</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="Логотип StudyFlow" width="50">
+        <h1>StudyFlow</h1>
+    </a>
+    <nav class="desktop-nav">
+        <a href="index.html">Головна</a>
+        <a href="tasks.html" class="active">Завдання</a>
+        <a href="calendar.html">Календар</a>
+        <a href="about.html">Про сервіс</a>
+        <a href="contacts.html">Контакти</a>
+    </nav>
+    <details class="mobile-menu">
+        <summary aria-label="Меню навігації">
+            <span class="menu-icon"></span>
+        </summary>
+        <nav>
+            <a href="index.html">Головна</a>
+            <a href="tasks.html" class="active">Завдання</a>
+            <a href="calendar.html">Календар</a>
+            <a href="about.html">Про сервіс</a>
+            <a href="contacts.html">Контакти</a>
+        </nav>
+    </details>
+    <label class="theme-switch">
+        <input type="checkbox" aria-label="Зміни колірну тему">
+        <span class="theme-icon"></span>
+    </label>
+</header>
+
+<main>
+    <h2>Мої завдання</h2>
+    <p>Тут можна переглядати свої завдання та планувати навчання</p>
+
+    <div class="tasks-layout">
+        <section class="panel">
+            <h3 id ="task-form-title">Додати нове завдання</h3>
+            <form id="task-form">
+                <p>
+                    <label for="name">Назва завдання:</label>
+                    <input type="text" id="name" name="name" placeholder="Наприклад, лабораторна робота" required>
+                </p>
+
+                <p>
+                    <label for="subject">Предмет:</label>
+                    <input type="text" id="subject" name="subject"  placeholder="Назва предмета" required>
+                </p>
+
+                <p>
+                    <label for="date">Дедлайн:</label>
+                    <input type="date" id="date" name="date" required>
+                </p>
+
+                <p>
+                    <label for="priority">Пріоритет:</label>
+                    <select id="priority" name="priority">
+                        <option value="normal">Звичайний</option>
+                        <option value="high">Високий</option>
+                    </select>
+                </p>
+                <p>
+                    <label for ="notes">Нотатки:</label>
+                    <textarea id="notes" name="notes" rows="3" placeholder="Додаткова інформація про завдання"></textarea>
+                </p>
+                <div class="form-buttons">
+                    <button type="submit" class="button" id="task-submit">Додати</button>
+                    <button type="button" class="cancel-button" id="cancel-edit" hidden>Скасувати</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h3>Список завдань</h3>
+
+            <div class="task-filters">
+                <input type="text" id="task-search" placeholder="Пошук завдань..." aria-label="Пошук завдань">
+                <select id="status-filter" aria-label="Статус завдання">
+                    <option value="all">Усі завдання</option>
+                    <option value="active">Не виконані</option>
+                    <option value="completed">Виконані</option>
+                </select>
+
+                <select id="priority-filter" aria-label="Пріоритет завдання">
+                    <option value="all">Усі пріоритети</option>
+                    <option value="normal">Звичайний</option>
+                    <option value="high">Високий</option>
+                </select>
+
+                <select id="task-sort" aria-label="Сортування завдань">
+                    <option value="default">За додаванням</option>
+                    <option value="nearest">Найближчий дедлайн</option>
+                    <option value="latest">Найпізніший дедлайн</option>
+                </select>
+            </div>
+            <p class="muted" id="empty-tasks">Поки що завдань немає.</p>
+            <div id="task-list"></div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <p>StudyFlow 2026</p>
+    <p id="current-date"></p>
+</footer>
+
+<script src="./js/main.js"></script>
+</body>
+</html>

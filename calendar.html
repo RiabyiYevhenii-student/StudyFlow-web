@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Календар - StudyFlow</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="brand">
+        <img src="images/logo.svg" alt="Логотип StudyFlow" width="50">
+        <h1>StudyFlow</h1>
+    </a>
+    <nav class="desktop-nav">
+        <a href="index.html">Головна</a>
+        <a href="tasks.html">Завдання</a>
+        <a href="calendar.html" class="active">Календар</a>
+        <a href="about.html">Про сервіс</a>
+        <a href="contacts.html">Контакти</a>
+    </nav>
+    <details class="mobile-menu">
+        <summary aria-label="Меню навігації">
+            <span class="menu-icon"></span>
+        </summary>
+        <nav>
+            <a href="index.html">Головна</a>
+            <a href="tasks.html">Завдання</a>
+            <a href="calendar.html" class="active">Календар</a>
+            <a href="about.html">Про сервіс</a>
+            <a href="contacts.html">Контакти</a>
+        </nav>
+    </details>
+    <label class="theme-switch">
+        <input type="checkbox" aria-label="Зміни колірну тему">
+        <span class="theme-icon"></span>
+    </label>
+</header>
+
+<main>
+    <h2>Календар завдань</h2>
+    <p>Переглядайте дедлайни та плануйте своє навчання заздалегідь.</p>
+
+    <section class="panel">
+        <div class="calendar-header">
+            <h3 id="calendar-title"></h3>
+            <div class="calendar-buttons">
+                <button type="button" id="prev-month" aria-label="Попередній місяць">⬅</button>
+                <button type="button" id="today-month">Сьогодні</button>
+                <button type="button" id="next-month" aria-label="Наступний місяць">➔</button>
+            </div>
+        </div>
+
+        <div class="calendar-scroll">
+            <table class="calendar">
+                <thead>
+                <tr>
+                    <th>Пн</th>
+                    <th>Вт</th>
+                    <th>Ср</th>
+                    <th>Чт</th>
+                    <th>Пт</th>
+                    <th>Сб</th>
+                    <th>Нд</th>
+                </tr>
+                </thead>
+
+                <tbody id="calendar-body"></tbody>
+            </table>
+        </div>
+
+        <div class="calendar-legend">
+            <span><i class = "dot normal-dot"></i>Звичайний пріоритет</span>
+            <span><i class = "dot high-dot"></i>Високий пріоритет</span>
+            <span><i class = "dot weekend-dot"></i>Вихідні</span>
+        </div>
+    </section>
+
+    <section class="panel" id="selected-day-panel">
+        <h2 id="selected-day-title">Завдання на сьогодні</h2>
+        <div id="selected-day-tasks"></div>
+        <a href="tasks.html" class="button" id="add-day-task">Додати завдання</a>
+    </section>
+
+    <section>
+        <h2>Найближчі дедлайни</h2>
+        <div class="deadline-list" id="deadline-list"></div>
+
+        <a href="tasks.html" class="button">Переглянути всі завдання</a>
+    </section>
+</main>
+<footer>
+    <p>StudyFlow 2026</p>
+    <p id="current-date"></p>
+</footer>
+
+<script src="./js/main.js"></script>
+</body>
+</html>
